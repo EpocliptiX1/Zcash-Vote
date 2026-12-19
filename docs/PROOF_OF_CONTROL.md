@@ -60,3 +60,16 @@ node scripts/verify.mjs
 - **No identity or uniqueness:** one person with many wallets gets many votes. This is stake-weighted voting.
 - The circuit still runs on BN254 with a dev-only trusted setup.
 - Tested with 3 wallets and one round. The registrar is a script, not a hardened service.
+
+
+## Refund
+
+The payment can be returned. After `verify-control` accepts a wallet, the registrar runs
+`node scripts/refund-control.mjs --round <round> --registrar-port <port> --registrar-wallet <name>` (add `--send` to really send;
+without it the script only prints what it would do). It sends 0.0001 TAZ to a fresh address of the voter's own wallet
+(taken from the voter's watch-only wallet), with memo `zpv1-refund|<round>|<proof txid>`.
+
+Rules (tested in `test/control.test.mjs`): only accepted wallets are refunded; each proof transaction is refunded at most once
+(`refunds.private.json` records it, so re-running is safe); wallets rejected as ambiguous or duplicate are not refunded.
+The voter keeps paying the network fee of the original payment; the registrar pays the fee of the refund.
+Status: the rules are unit-tested; the live send path (z_sendmany from a spending registrar wallet) has not been run against zecd.

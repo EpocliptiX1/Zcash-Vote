@@ -40,3 +40,23 @@ export function rejectDuplicateCommitments(results) {
   for (const wallets of byC.values()) if (wallets.length > 1) for (const w of wallets) results[w] = { ok: false, reason: "commitment claimed by more than one wallet" };
   return results;
 }
+
+// ---- Refund of the proof-of-control payment (registrar side) ----
+// After a wallet is ACCEPTED (control proven, weight > 0) the registrar can send the payment amount back to
+// an address of that same wallet. Rules: only accepted wallets; each proof tx is refunded at most once
+// (idempotent across re-runs); rejected or ambiguous wallets are NOT refunded. The voter pays the network fee
+// of the original payment; the registrar pays the fee of the refund.
+export const REFUND_MEMO_PREFIX = "zpv1-refund";
+export const refundMemo = (round, proofTxid) => `${REFUND_MEMO_PREFIX}|${round}|${proofTxid}`;
+
+// accepted: { wallet: { proofTxid, ... } } (registrations.private.json); done: { proofTxid: refundTxid }
+// returns [{ wallet, proofTxid }] still to refund
+export function planRefunds(accepted, done = {}) {
+  const out = [];
+  for (const [wallet, a] of Object.entries(accepted ?? {})) {
+    if (!a?.proofTxid) continue;
+    if (done[a.proofTxid]) continue;
+    out.push({ wallet, proofTxid: a.proofTxid });
+  }
+  return out;
+}

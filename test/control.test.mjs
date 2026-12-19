@@ -1,4 +1,5 @@
 // Pure rule tests for proof of control (hand-made transaction lists, not live zecd).
+import { planRefunds, refundMemo } from "../src/control.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { findControlProof, rejectDuplicateCommitments, controlMemo } from "../src/control.mjs";
@@ -38,4 +39,12 @@ test("the same commitment sent twice is fine, two different commitments is ambig
 test("one commitment claimed by two wallets is rejected for both", () => {
   const res = rejectDuplicateCommitments({ a: { ok: true, commitment: "7" }, b: { ok: true, commitment: "7" }, c: { ok: true, commitment: "8" } });
   assert.equal(res.a.ok, false); assert.equal(res.b.ok, false); assert.equal(res.c.ok, true);
+});
+
+test("refund plan: only accepted wallets, each proof tx at most once", () => {
+  const accepted = { alice: { proofTxid: "aa" }, bob: { proofTxid: "bb" }, carol: {} };
+  assert.deepEqual(planRefunds(accepted, {}), [{ wallet: "alice", proofTxid: "aa" }, { wallet: "bob", proofTxid: "bb" }]);
+  assert.deepEqual(planRefunds(accepted, { aa: "refundtx" }), [{ wallet: "bob", proofTxid: "bb" }]);
+  assert.deepEqual(planRefunds({}, {}), []);
+  assert.equal(refundMemo("r1", "aa"), "zpv1-refund|r1|aa");
 });

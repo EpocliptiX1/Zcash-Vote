@@ -10,6 +10,7 @@
     "verify": "node scripts/verify.mjs",
     "join": "node scripts/join.mjs",
     "prove-control": "node scripts/prove-control.mjs",
+    "refund-control": "node scripts/refund-control.mjs",
     "verify-control": "node scripts/verify-control.mjs",
     "cast": "node scripts/cast-vote.mjs",
     "test": "node --test --test-force-exit test/ballot.test.mjs test/balance.test.mjs test/control.test.mjs",

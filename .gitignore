@@ -19,3 +19,4 @@ web/zpv.bundle.js
 # Rust build output
 target/
 *.bin
+refunds.private.json
