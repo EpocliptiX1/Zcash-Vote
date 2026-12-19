@@ -13,7 +13,7 @@ Time-boxed spike, Dec 19 2026. Code read: `valargroup/voting-circuits`, `valargr
 ## Why we did not adopt it (no-go)
 1. **It is a whole protocol, not a library.** The delegation proof outputs a hidden vote-authority commitment. Turning it into a counted weight needs their vote-proof and share-reveal circuits, a Cosmos chain (`svoted`) with validator key generation and threshold decryption, a PIR service for nullifier non-membership, and a coordinator. Our Groth16/BN254 ballots cannot consume a Halo2/Pallas proof. Taking only their first circuit would give a proof we cannot turn into a tally without trusting someone again.
 2. **Their live testnet chain is not usable by us.** Their staging vote chain is anchored to testnet at snapshot height 4,245,460. Our wallets were funded around block 4.75M, so they hold no eligible notes at that snapshot, and creating a new round needs the vote manager's signing key, which we do not have.
-3. **Building the missing inputs ourselves** (scan every testnet Ironwood nullifier into an indexed Merkle tree, derive witnesses from the wallet DB, run our own vote chain) is several days of Rust plus Go infrastructure work, not a hackathon-weekend task with our team.
+3. **Building the missing inputs ourselves** (scan every testnet Ironwood nullifier into an indexed Merkle tree, derive witnesses from the wallet DB, run our own vote chain) is several days of Rust plus Go infrastructure work, not a hackathon-weekend task for one person.
 
 ## Decision
 Keep the working registrar design and be explicit about it. Future work: Valar's delegation proof as the registration step, with their ballot layer, would remove the registrar's view of wallet history. We credit their open-source work for showing this is possible.

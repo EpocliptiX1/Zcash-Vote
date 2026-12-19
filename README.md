@@ -1,9 +1,9 @@
 # VoteZ: Zcash Private Vote
 
 **Challenge:** Governance & Coordination (also targeting the Unstoppable "coinholder voting" challenge)
-**Team / roles:** Solo project by Damir (idea, direction, testnet runs, review, demo video and voice-over), built with Claude (Anthropic) as the AI coding assistant.
+**Author:** Solo project by Damir (idea, direction, testnet runs, review, demo video and voice-over), built with Claude (Anthropic) as the AI coding assistant.
 **License:** MIT
-**Demo video (≤3 min):** https://drive.google.com/file/d/1W8xkeCnK-dGlKKALs35aVUC59_tWrPOg/view?usp=sharing
+**Demo video (≤3 min):** https://drive.google.com/file/d/1KGAcn423AOUWO_nxQQlgt5u_mmutYn6q/view?usp=sharing
 **Network:** Zcash **testnet** (TAZ) only, no real money. `npm run demo` uses simulated weights.
 **Status:** two working builds of the same idea. **Path A** is an interactive web app, end to end. **Path B** (`valar-delegation/`) is a Rust/Halo2 zero-knowledge version with no registrar, run on real testnet data from the command line.
 
@@ -85,7 +85,7 @@ Requires Node 20+. Rust is NOT needed for the voting circuit (WASM circom compil
 - Next: run Path B from the web app, add a second real Path B voter after the faucet cooldown, and spread the trustees across machines.
 
 ## Existing work and AI assistance
-Built during the hackathon. AI assistance: Claude Sonnet was used in an agentic coding tool to assist with scaffolding, drafting boilerplate for the Circom circuit, JavaScript/Rust code, web app, and documentation. The team architected the system, wrote and refined the core logic, executed the testnet deployments, and verified all outputs. Everything claimed above was run, and unverified or simulated parts are labelled.
+Built during the hackathon. **AI assistance:** the plan, the circom circuit, the JavaScript and Rust code, the web app and the documentation were written by Claude (Anthropic) in an agentic coding tool. Damir directed the design, ran the testnet steps, and reviewed and verified the results. Everything claimed above was run, and unverified or simulated parts are labelled.
 
 Third-party code and services:
 - circom / circomlib, snarkjs, circomlibjs (Path A proofs).
