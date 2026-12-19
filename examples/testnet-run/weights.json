@@ -1,0 +1,23 @@
+{
+  "height": 4762106,
+  "unit": "0.01 TAZ",
+  "weights": {
+    "alice": 5,
+    "bob": 5,
+    "carol": 2
+  },
+  "details": {
+    "alice": {
+      "zatoshi": "5480000",
+      "transactionsSeen": 3
+    },
+    "bob": {
+      "zatoshi": "5000000",
+      "transactionsSeen": 1
+    },
+    "carol": {
+      "zatoshi": "2000000",
+      "transactionsSeen": 1
+    }
+  }
+}

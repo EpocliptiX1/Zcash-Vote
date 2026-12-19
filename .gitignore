@@ -1,0 +1,21 @@
+node_modules/
+build/
+*.ptau
+.env
+.zecd-data/
+voter-secret.json
+snapshot.json
+weights.json
+.voters/
+.registrar/
+ballots.json
+.reg-recv/
+registrations.private.json
+web-data/
+web/zpv.bundle.js
+
+# keep the public example data
+!examples/**
+# Rust build output
+target/
+*.bin

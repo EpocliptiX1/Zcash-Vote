@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Zcash Private Vote · unofficial hackathon project</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4b728'/%3E%3Cpath d='M32 12l16 6v12c0 10-7 18-16 22-9-4-16-12-16-22V18z' fill='none' stroke='%230b0b0c' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 9-10' fill='none' stroke='%230b0b0c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f4b728"/><path d="M32 12l16 6v12c0 10-7 18-16 22-9-4-16-12-16-22V18z" fill="none" stroke="#0b0b0c" stroke-width="5" stroke-linejoin="round"/><path d="M25 32l5 5 9-10" fill="none" stroke="#0b0b0c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h1>Private Vote</h1><p>Stake-weighted voting where nobody sees who voted what</p></div>
+  </div>
+  <div class="chips"><span class="chip live" id="chip-status"><i></i>Voting open</span><span class="chip net" id="net">Testnet</span></div>
+</header>
+
+<main id="main">
+  <section class="hero card" aria-labelledby="p-title">
+    <p class="eyebrow">Proposal</p>
+    <h2 id="p-title">Loading…</h2>
+    <p id="p-desc" class="lead"></p>
+    <dl class="facts">
+      <div><dt>Snapshot block</dt><dd id="f-height">–</dd></div>
+      <div><dt>Eligible voters</dt><dd id="f-voters">–</dd></div>
+      <div><dt>Ballots cast</dt><dd id="f-ballots">–</dd></div>
+      <div><dt>Snapshot root</dt><dd id="f-root" class="mono">–</dd></div>
+    </dl>
+  </section>
+
+  <ol class="how" aria-label="How it works">
+    <li><b>1</b><span>Snapshot</span><small>Your shielded balance at one block becomes your weight</small></li>
+    <li><b>2</b><span>Prove control</span><small>A tiny payment shows you own the wallet</small></li>
+    <li><b>3</b><span>Vote</span><small>A zero-knowledge proof hides who you are</small></li>
+    <li><b>4</b><span>Recount</span><small>Anyone can re-check every ballot</small></li>
+  </ol>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab active" data-tab="join" role="tab" aria-selected="true">Join</button>
+    <button class="tab" data-tab="vote" role="tab" aria-selected="false">Vote</button>
+    <button class="tab" data-tab="results" role="tab" aria-selected="false">Results</button>
+    <button class="tab" data-tab="zk" role="tab" aria-selected="false">Private tally (ZK)</button>
+    <button class="tab" data-tab="privacy" role="tab" aria-selected="false">What's private?</button>
+  </nav>
+
+  <section id="tab-join" class="card panel" role="tabpanel">
+    <h3>Create your voting identity</h3>
+    <p class="muted">Made in your browser. Your secret never leaves this page; only a fingerprint of it (the <i>commitment</i>) goes to the registrar.</p>
+    <button id="btn-create" class="btn primary">Create identity</button>
+    <div id="join-out" hidden>
+      <div class="split">
+        <div>
+          <label>Your commitment <em>(public)</em></label>
+          <div class="field"><code id="j-commit" class="mono wrap"></code><button class="icon" data-copy="j-commit" aria-label="Copy commitment">Copy</button></div>
+          <div class="actions"><button id="btn-download" class="btn">Download secret file</button></div>
+          <p class="warn">⚠ Keep this file private. Anyone who has it can vote as you.</p>
+        </div>
+      </div>
+
+      <h4>Prove you control your wallet</h4>
+      <p class="muted">After the snapshot block, send a tiny shielded payment from the wallet you voted with. Only the real owner can do this.</p>
+      <div class="pay">
+        <div class="pay-fields">
+          <label>Registrar address</label>
+          <div class="field"><code id="j-addr" class="mono wrap"></code><button class="icon" data-copy="j-addr" aria-label="Copy address">Copy</button></div>
+          <label>Memo <em>(paste exactly)</em></label>
+          <div class="field"><code id="j-memo" class="mono wrap"></code><button class="icon" data-copy="j-memo" aria-label="Copy memo">Copy</button></div>
+          <label>Amount</label>
+          <div class="field"><code>0.0001 TAZ <span class="muted">+ network fee</span></code></div>
+          <p class="actions"><a id="j-link" class="btn" href="#">Open payment link (ZIP-321)</a></p>
+        </div>
+        <figure class="qr"><div id="j-qr" aria-label="QR code of the payment link"></div><figcaption>Scan with a testnet wallet</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-vote" class="card panel" role="tabpanel" hidden>
+    <h3>Cast your vote</h3>
+    <p class="muted">Load your secret file. The proof is made <b>on this page</b>; the server only receives the finished ballot, with no name, address or position inside.</p>
+    <label class="drop" id="drop" for="secret-file">
+      <input type="file" id="secret-file" accept="application/json,.json">
+      <span class="drop-icon" aria-hidden="true">⬆</span>
+      <span><b>Drop your secret file here</b><br><small>or click to choose it</small></span>
+    </label>
+    <ol id="v-steps" class="steps" hidden>
+      <li data-s="1">Read your file</li>
+      <li data-s="2">Find you in the voter list</li>
+      <li data-s="3">Make the zero-knowledge proof</li>
+      <li data-s="4">Send the ballot</li>
+    </ol>
+    <div id="v-status" class="status" role="status" aria-live="polite" hidden></div>
+    <div id="v-choice" hidden>
+      <label>Your vote</label>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="choice" value="1" checked><span class="yes">Yes</span></label>
+        <label class="choice"><input type="radio" name="choice" value="0"><span class="no">No</span></label>
+      </div>
+      <button id="btn-cast" class="btn primary">Make proof and cast vote</button>
+    </div>
+  </section>
+
+  <section id="tab-results" class="card panel" role="tabpanel" hidden>
+    <div class="row"><h3>Results</h3><span class="muted small" id="r-updated"></span></div>
+    <p class="muted">Your browser downloads every ballot and <b>checks every proof itself</b>. You do not have to trust the server's count.</p>
+    <div class="banner" id="r-banner" hidden></div>
+    <div class="bars">
+      <div class="bar"><span>Yes</span><div class="track"><div class="fill yes" id="b-yes"></div></div><b id="t-yes">0</b><em id="p-yes">0%</em></div>
+      <div class="bar"><span>No</span><div class="track"><div class="fill no" id="b-no"></div></div><b id="t-no">0</b><em id="p-no">0%</em></div>
+    </div>
+    <p id="r-summary" class="muted" aria-live="polite"></p>
+    <div class="actions"><button id="btn-recount" class="btn">Recount now</button><a class="btn" href="/ballots.json" download="ballots.json">Download ballots.json</a><button class="btn" data-copytext="node scripts/verify.mjs web-data/snapshot.json web-data/ballots.json">Copy command-line check</button></div>
+    <div class="tablewrap"><table><thead><tr><th>#</th><th>Anonymous tag</th><th>Vote</th><th>Weight</th><th>Proof</th></tr></thead><tbody id="r-rows"></tbody></table></div>
+  </section>
+
+  <section id="tab-zk" class="card panel" role="tabpanel" hidden>
+    <div class="row"><h3>Private tally with zero-knowledge proofs</h3><span class="chip net">Experimental</span></div>
+    <p class="muted">A second, stronger path using Valar Group's open-source Halo2 circuits on real Zcash testnet data. Voters prove they hold unspent shielded balance <b>without revealing which notes or how much</b>, cast an encrypted vote, and only the total is decrypted. No registrar sees anyone's wallet. This page shows the report of the last run (run from the command line; see valar-delegation/README.md).</p>
+    <div id="zk-empty" class="status" hidden>No report found. Run the Rust tally, then reload.</div>
+    <div id="zk-body" hidden>
+      <div class="bars" aria-label="Tally from the zero-knowledge run">
+        <div class="bar"><span>Yes</span><div class="track"><div class="fill yes" id="zk-b-yes"></div></div><b id="zk-t-yes">0</b><em></em></div>
+        <div class="bar"><span>No</span><div class="track"><div class="fill no" id="zk-b-no"></div></div><b id="zk-t-no">0</b><em></em></div>
+      </div>
+      <p id="zk-summary" class="muted"></p>
+      <h4>What was checked</h4>
+      <ol id="zk-events" class="steps"></ol>
+      <h4>Public values (anyone can compare)</h4>
+      <dl class="facts" id="zk-facts"></dl>
+      <h4>Honest limits</h4>
+      <ul class="muted">
+        <li><b>Only one voter is backed by real testnet funds.</b> Voters marked simulated use synthetic notes, because our other test wallets hold less than one ballot (0.125 TAZ).</li>
+        <li>The election key is split between 5 trustees (any 3 decrypt, nobody holds it whole), but in this demo the trustees are simulated in one process. Three colluding trustees could read individual share amounts (not who sent them).</li>
+        <li>We built the note tree and spent-nullifier tree ourselves from 1.6 million scanned testnet notes; this is not Valar's live round.</li>
+        <li>Voting here is not wired into this page: this is a report of a command-line run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tab-privacy" class="card panel" role="tabpanel" hidden>
+    <h3>What is public, what is hidden</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Who</th><th>Learns</th><th>Does not learn</th></tr></thead>
+      <tbody>
+        <tr><td>Everyone</td><td>Each ballot's choice and weight, that it came from <i>some</i> registered voter, and the total</td><td>Which voter cast which ballot</td></tr>
+        <tr><td>The registrar</td><td>Each voter's wallet history (through the viewing key) and their commitment</td><td>Which ballot is whose (it never sees the secret)</td></tr>
+        <tr><td>This server</td><td>The finished ballots</td><td>Secrets, names, addresses</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Honest limits</h4>
+    <ul class="muted">
+      <li>The registrar is trusted to build the voter list correctly, and sees each voter's wallet history.</li>
+      <li>A ballot shows its weight; a voter with a very unusual weight is easier to guess.</li>
+      <li>Joining costs a tiny payment (0.0001 TAZ + fee) to prove wallet control.</li>
+      <li>Splitting funds over several wallets gives each wallet its own weight; the total is unchanged (normal for stake-weighted voting).</li>
+      <li>The proof setup is for development, and this runs on Zcash <b>testnet</b> with no real money.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p><b>Unofficial hackathon project</b> built at Zcash Build Weekend, Astana. Not affiliated with or endorsed by the Zcash Foundation, the Electric Coin Company or any wallet. Testnet only, no real funds.</p>
+  <p><a href="/snapshot.json">snapshot.json</a> · <a href="/ballots.json">ballots.json</a></p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/zpv.bundle.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

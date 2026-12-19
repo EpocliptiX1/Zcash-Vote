@@ -1,0 +1,34 @@
+{
+  "name": "zcash-private-vote",
+  "version": "0.1.0",
+  "description": "Anonymous, weighted, one-person-one-vote coinholder voting with zero-knowledge proofs (Zcash Build Weekend Astana)",
+  "scripts": {
+    "build": "node scripts/build-circuit.mjs",
+    "demo": "node scripts/demo.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "vote": "node scripts/vote-from-snapshot.mjs",
+    "verify": "node scripts/verify.mjs",
+    "join": "node scripts/join.mjs",
+    "prove-control": "node scripts/prove-control.mjs",
+    "verify-control": "node scripts/verify-control.mjs",
+    "cast": "node scripts/cast-vote.mjs",
+    "test": "node --test --test-force-exit test/ballot.test.mjs test/balance.test.mjs test/control.test.mjs",
+    "build:web": "esbuild web/entry.mjs --bundle --format=iife --platform=browser --outfile=web/zpv.bundle.js --define:global=globalThis --alias:assert=./web/assert-shim.mjs --minify --log-level=warning",
+    "web:seed": "node scripts/web-seed.mjs",
+    "web": "node web/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "circom2": "^0.2.23",
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.2.0",
+    "qrcode-generator": "^2.0.4",
+    "snarkjs": "^0.8.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
