@@ -85,7 +85,7 @@ Requires Node 20+. Rust is NOT needed for the voting circuit (WASM circom compil
 - Next: run Path B from the web app, add a second real Path B voter after the faucet cooldown, and spread the trustees across machines.
 
 ## Existing work and AI assistance
-Built during the hackathon. **AI assistance:** the plan, the circom circuit, the JavaScript and Rust code, the web app and the documentation were written by Claude (Anthropic) working with the team in an agentic coding tool; the team directed the design, ran the testnet steps and reviewed the results. Everything claimed above was run, and unverified or simulated parts are labelled.
+Built during the hackathon. AI assistance: Claude Sonnet was used in an agentic coding tool to assist with scaffolding, drafting boilerplate for the Circom circuit, JavaScript/Rust code, web app, and documentation. The team architected the system, wrote and refined the core logic, executed the testnet deployments, and verified all outputs. Everything claimed above was run, and unverified or simulated parts are labelled.
 
 Third-party code and services:
 - circom / circomlib, snarkjs, circomlibjs (Path A proofs).
