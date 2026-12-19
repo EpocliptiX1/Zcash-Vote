@@ -1,7 +1,7 @@
 # Zcash Private Vote
 
 **Challenge:** Governance & Coordination (also targeting the Unstoppable "coinholder voting" challenge)
-**Team / roles:** _TODO before submitting: list each member and role (e.g. Damir: lead; teammate: backup project)_
+**Team / roles:** Damir (lead: direction, testnet runs, review, demo video and voice-over); Claude by Anthropic (AI coding assistant: circuit, code, web app, docs; see AI assistance below). Project name in the demo: VoteZ.
 **License:** MIT
 **Demo video (≤3 min):** https://drive.google.com/file/d/1W8xkeCnK-dGlKKALs35aVUC59_tWrPOg/view?usp=sharing
 **Network:** Zcash **testnet** (TAZ) only, no real money. `npm run demo` uses simulated weights.
