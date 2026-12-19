@@ -72,4 +72,4 @@ without it the script only prints what it would do). It sends 0.0001 TAZ to a fr
 Rules (tested in `test/control.test.mjs`): only accepted wallets are refunded; each proof transaction is refunded at most once
 (`refunds.private.json` records it, so re-running is safe); wallets rejected as ambiguous or duplicate are not refunded.
 The voter keeps paying the network fee of the original payment; the registrar pays the fee of the refund.
-Status: the rules are unit-tested; the live send path (z_sendmany from a spending registrar wallet) has not been run against zecd.
+Status: the rules are unit-tested, and the live path was run once on Zcash testnet: a spending wallet (acting as registrar) refunded 0.0001 TAZ to a fresh address of a watch-only voter wallet; the voter's wallet received it with memo `zpv1-refund|selftest|selftest-proof-0001` (mined at block 4762881); re-running refunded nothing a second time.

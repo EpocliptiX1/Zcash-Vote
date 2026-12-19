@@ -47,7 +47,7 @@ Requires Node 20+. Rust is NOT needed for the voting circuit (WASM circom compil
 
 ## Limitations (honest)
 - `npm run demo` weights are simulated. The testnet snapshot path is real but tested only on 3 small test wallets.
-- Proof of control costs the voter a tiny payment (0.0001 TAZ + fee) to the registrar. The registrar can send the 0.0001 TAZ back to the same wallet with `npm run refund-control` (dry run by default, `--send` to send; the original network fee is not returned). The refund script is unit-tested for its rules but was not run live against zecd in the demo. See `docs/PROOF_OF_CONTROL.md`.
+- Proof of control costs the voter a tiny payment (0.0001 TAZ + fee) to the registrar. The registrar can send the 0.0001 TAZ back to the same wallet with `npm run refund-control` (dry run by default, `--send` to send; the original network fee is not returned). The refund script is unit-tested and was run once live on testnet (sent, received with the right memo, and not repeated on re-run); it is not part of the web demo. See `docs/PROOF_OF_CONTROL.md`.
 - Trust assumption: the registrar learns each voter's wallet history (via the viewing key). The public learns nothing about who voted what. Removing this assumption needs a zero-knowledge proof over Zcash's note tree; we studied the open-source Valar Group implementation of that and explain why we did not adopt it in `docs/VALAR_SPIKE.md`.
 - Splitting funds over several wallets gives each wallet its own weight; the total is the same, as is normal for stake-weighted voting.
 - Historical balance is rebuilt from the transaction list (not from chain state); large or complex histories are untested.
